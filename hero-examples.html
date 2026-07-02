@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprint Koeriers — 5 hero-voorbeelden</title>
+  <link rel="stylesheet" href="https://use.typekit.net/hph6sac.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "canada-type-gibson", sans-serif; -webkit-font-smoothing: antialiased; color: #10131a; }
+    a { text-decoration: none; }
+
+    /* ---- shared hero frame ---- */
+    .ex { position: relative; width: 100%; min-height: 92vh; overflow: hidden; display: flex; }
+    .ex-badge {
+      position: absolute; top: 18px; left: 18px; z-index: 60;
+      background: rgba(16,19,26,.9); color: #fff; font-size: 13px; font-weight: 600;
+      padding: 7px 14px; border-radius: 30px; letter-spacing: .3px;
+    }
+    .photo { position: absolute; inset: 0; background: url("images/sprint-hero.png") center right / cover no-repeat; }
+
+    /* ---- shared nav ---- */
+    .ex-nav {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 26px 46px;
+    }
+    .ex-nav .logo img { height: 62px; width: auto; display: block; }
+    .ex-nav .links { display: flex; align-items: center; gap: 28px; }
+    .ex-nav .links a { font-weight: 600; font-size: 15px; letter-spacing: .3px; }
+    .cta { display: inline-block; font-weight: 600; font-size: 15px; letter-spacing: .3px; border-radius: 24px; padding: 13px 28px; transition: .15s ease; white-space: nowrap; }
+    .content { position: relative; z-index: 20; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 46px; }
+    .eyebrow { font-weight: 700; font-size: 14px; letter-spacing: 2.5px; text-transform: uppercase; }
+
+    @media (max-width: 860px) {
+      .ex-nav .links { display: none; }
+      .content .inner { max-width: 100% !important; }
+    }
+
+    /* ============ 1 · CLASSIC LIGHT ============ */
+    .ex1 { background: linear-gradient(180deg,#eaf1f5,#ffffff); align-items: center; }
+    .ex1 .photo { opacity: 1; }
+    .ex1 .content { display: flex; align-items: center; min-height: 92vh; padding-top: 120px; padding-bottom: 80px; }
+    .ex1 .inner { max-width: 46%; }
+    .ex1 .eyebrow { color: #004f50; margin-bottom: 18px; }
+    .ex1 h1 { font-size: 58px; line-height: 1; font-weight: 700; margin: 0 0 18px; letter-spacing: .5px; }
+    .ex1 h1 span { color: #008383; }
+    .ex1 p { font-size: 19px; line-height: 1.5; color: #351c13; max-width: 430px; margin: 0 0 26px; }
+    .ex1 .links a { color: #1b2330; }
+    .ex1 .cta { background: #f3b120; color: #000; }
+    .ex1 .cta:hover { background: #351c15; color: #f3b120; }
+
+    /* ============ 2 · DARK NAVY BOLD ============ */
+    .ex2 { align-items: center; background: #0b1628; }
+    .ex2 .scrim { position: absolute; inset: 0; z-index: 10;
+      background: linear-gradient(90deg, rgba(11,22,40,.95) 0%, rgba(11,22,40,.72) 38%, rgba(11,22,40,.15) 66%, rgba(11,22,40,0) 100%); }
+    .ex2 .content { display: flex; align-items: center; min-height: 92vh; padding-top: 120px; padding-bottom: 80px; }
+    .ex2 .inner { max-width: 52%; }
+    .ex2 .eyebrow { color: #22d3d3; margin-bottom: 18px; }
+    .ex2 h1 { font-size: 66px; line-height: 1.02; font-weight: 700; margin: 0 0 20px; color: #fff; letter-spacing: .5px; }
+    .ex2 h1 span { color: #22d3d3; }
+    .ex2 p { font-size: 19px; line-height: 1.55; color: rgba(255,255,255,.82); max-width: 470px; margin: 0 0 30px; }
+    .ex2 .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .ex2 .cta.primary { background: #22d3d3; color: #06232b; }
+    .ex2 .cta.primary:hover { background: #fff; }
+    .ex2 .cta.ghost { border: 1.5px solid rgba(255,255,255,.6); color: #fff; }
+    .ex2 .cta.ghost:hover { background: rgba(255,255,255,.12); }
+    .ex2 .links a { color: rgba(255,255,255,.9); }
+    .ex2 .nav-cta { background: #22d3d3; color: #06232b; }
+
+    /* ============ 3 · SPLIT SCREEN ============ */
+    .ex3 { background: #0b1628; }
+    .ex3 .panel { position: relative; z-index: 20; width: 46%; background: #0b1628; color: #fff;
+      display: flex; flex-direction: column; justify-content: center; padding: 150px 58px 80px; }
+    .ex3 .photo { left: 46%; background-position: center; }
+    .ex3 .panel .eyebrow { color: #22d3d3; margin-bottom: 18px; }
+    .ex3 h1 { font-size: 52px; line-height: 1.04; font-weight: 700; margin: 0 0 18px; letter-spacing: .5px; }
+    .ex3 h1 span { color: #22d3d3; }
+    .ex3 p { font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.8); margin: 0 0 28px; max-width: 420px; }
+    .ex3 .cta { background: #f3b120; color: #000; align-self: flex-start; }
+    .ex3 .cta:hover { background: #fff; }
+    .ex3 .links a { color: #fff; }
+    .ex3 .nav-cta { background: #f3b120; color: #000; }
+    @media (max-width: 860px) {
+      .ex3 { flex-direction: column; }
+      .ex3 .panel { width: 100%; padding-top: 130px; }
+      .ex3 .photo { position: relative; left: 0; width: 100%; height: 42vh; min-height: 300px; }
+    }
+
+    /* ============ 4 · CENTERED GLASS CARD ============ */
+    .ex4 { align-items: center; justify-content: center; background: #0b1628; }
+    .ex4 .photo { background-position: center; }
+    .ex4 .tint { position: absolute; inset: 0; z-index: 10; background: rgba(9,17,30,.42); }
+    .ex4 .card {
+      position: relative; z-index: 20; text-align: center; color: #fff; max-width: 640px; margin: 0 24px;
+      background: rgba(255,255,255,.13); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.35); border-radius: 26px; padding: 56px 52px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    }
+    .ex4 .eyebrow { color: #22d3d3; margin-bottom: 16px; }
+    .ex4 h1 { font-size: 50px; line-height: 1.06; font-weight: 700; margin: 0 0 16px; }
+    .ex4 p { font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.9); margin: 0 auto 28px; max-width: 470px; }
+    .ex4 .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .ex4 .cta.primary { background: #f3b120; color: #000; }
+    .ex4 .cta.primary:hover { background: #fff; }
+    .ex4 .cta.ghost { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+    .ex4 .links a { color: #fff; }
+    .ex4 .nav-cta { background: #f3b120; color: #000; }
+
+    /* ============ 5 · MINIMAL EDITORIAL ============ */
+    .ex5 { align-items: center; background: linear-gradient(180deg,#eef3f6,#fff); }
+    .ex5 .content { display: flex; align-items: center; min-height: 92vh; padding-top: 120px; padding-bottom: 80px; }
+    .ex5 .inner { max-width: 50%; padding-left: 26px; border-left: 5px solid #22d3d3; }
+    .ex5 .eyebrow { color: #008383; margin-bottom: 20px; }
+    .ex5 h1 { font-size: 70px; line-height: .98; font-weight: 800; margin: 0 0 22px; letter-spacing: -1px; text-transform: lowercase; color: #0b1628; }
+    .ex5 h1 span { color: #22a7a7; }
+    .ex5 p { font-size: 18px; line-height: 1.5; color: #3a4654; max-width: 400px; margin: 0 0 28px; }
+    .ex5 .cta { background: transparent; border: 2px solid #0b1628; color: #0b1628; }
+    .ex5 .cta:hover { background: #0b1628; color: #fff; }
+    .ex5 .links a { color: #1b2330; }
+    .ex5 .nav-cta { background: #0b1628; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================== 1 · CLASSIC LIGHT ============================== -->
+  <section class="ex ex1">
+    <span class="ex-badge">Voorbeeld 1 · Classic Light (Roadie-stijl)</span>
+    <div class="photo"></div>
+    <nav class="ex-nav">
+      <a class="logo" href="#"><img src="images/logo-sprint.png" alt="Sprint Koeriers"></a>
+      <div class="links">
+        <a href="#">Diensten</a><a href="#">Verhuizen</a><a href="#">Transport</a><a href="#">Tarieven</a>
+        <a class="cta" href="#">Offerte aanvragen</a>
+      </div>
+    </nav>
+    <div class="content">
+      <div class="inner">
+        <div class="eyebrow">Last-mile koeriersdienst</div>
+        <h1><span>Sneller bezorgd.</span> Verder. Beter.</h1>
+        <p>Van spoedpakket tot complete verhuizing — vandaag besteld, vandaag bezorgd, door heel Nederland.</p>
+        <a class="cta" href="#">Offerte aanvragen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 2 · DARK NAVY BOLD ============================== -->
+  <section class="ex ex2">
+    <span class="ex-badge">Voorbeeld 2 · Dark Navy Bold</span>
+    <div class="photo"></div>
+    <div class="scrim"></div>
+    <nav class="ex-nav">
+      <a class="logo" href="#"><img src="images/logo-sprint-light.png" alt="Sprint Koeriers"></a>
+      <div class="links">
+        <a href="#">Diensten</a><a href="#">Verhuizen</a><a href="#">Transport</a><a href="#">Tarieven</a>
+        <a class="cta nav-cta" href="#">Offerte aanvragen</a>
+      </div>
+    </nav>
+    <div class="content">
+      <div class="inner">
+        <div class="eyebrow">Spoed &amp; koeriersdienst</div>
+        <h1>Vandaag besteld,<br><span>vandaag bezorgd.</span></h1>
+        <p>Het snelste en meest betrouwbare koeriersnetwerk voor bedrijven en particulieren in de regio.</p>
+        <div class="btns">
+          <a class="cta primary" href="#">Direct boeken</a>
+          <a class="cta ghost" href="#">Bekijk diensten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 3 · SPLIT SCREEN ============================== -->
+  <section class="ex ex3">
+    <span class="ex-badge">Voorbeeld 3 · Split Screen</span>
+    <nav class="ex-nav">
+      <a class="logo" href="#"><img src="images/logo-sprint-light.png" alt="Sprint Koeriers"></a>
+      <div class="links">
+        <a href="#">Diensten</a><a href="#">Verhuizen</a><a href="#">Transport</a>
+        <a class="cta nav-cta" href="#">Offerte aanvragen</a>
+      </div>
+    </nav>
+    <div class="panel">
+      <div class="eyebrow">Koerier · verhuizing · transport</div>
+      <h1>Uw pakket,<br><span>onze snelheid.</span></h1>
+      <p>Persoonlijk, punctueel en verzekerd bezorgd. Eén partner voor al uw spoed- en transportwerk.</p>
+      <a class="cta" href="#">Offerte aanvragen</a>
+    </div>
+    <div class="photo"></div>
+  </section>
+
+  <!-- ============================== 4 · CENTERED GLASS CARD ============================== -->
+  <section class="ex ex4">
+    <span class="ex-badge">Voorbeeld 4 · Centered Glass Card</span>
+    <div class="photo"></div>
+    <div class="tint"></div>
+    <nav class="ex-nav">
+      <a class="logo" href="#"><img src="images/logo-sprint-light.png" alt="Sprint Koeriers"></a>
+      <div class="links">
+        <a href="#">Diensten</a><a href="#">Verhuizen</a><a href="#">Transport</a><a href="#">Tarieven</a>
+        <a class="cta nav-cta" href="#">Offerte aanvragen</a>
+      </div>
+    </nav>
+    <div class="card">
+      <div class="eyebrow">Vandaag besteld, vandaag bezorgd</div>
+      <h1>Koerier &amp; verhuizing in heel Nederland</h1>
+      <p>Snel, betrouwbaar en persoonlijk. Vraag binnen een minuut een vrijblijvende offerte aan.</p>
+      <div class="btns">
+        <a class="cta primary" href="#">Offerte aanvragen</a>
+        <a class="cta ghost" href="#">Bel ons direct</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 5 · MINIMAL EDITORIAL ============================== -->
+  <section class="ex ex5">
+    <span class="ex-badge">Voorbeeld 5 · Minimal Editorial</span>
+    <div class="photo"></div>
+    <nav class="ex-nav">
+      <a class="logo" href="#"><img src="images/logo-sprint.png" alt="Sprint Koeriers"></a>
+      <div class="links">
+        <a href="#">Diensten</a><a href="#">Verhuizen</a><a href="#">Transport</a><a href="#">Tarieven</a>
+        <a class="cta nav-cta" href="#">Offerte aanvragen</a>
+      </div>
+    </nav>
+    <div class="content">
+      <div class="inner">
+        <div class="eyebrow">Sprint Koeriers</div>
+        <h1>wij bezorgen.<br><span>jij ontspant.</span></h1>
+        <p>Spoedkoerier, pakketten en verhuizingen — geregeld voordat je erover nadenkt.</p>
+        <a class="cta" href="#">Offerte aanvragen</a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

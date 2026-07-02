@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadie Hero — 1:1 copy</title>
+
+  <!-- Original site font (Adobe Fonts / Typekit) -->
+  <link rel="stylesheet" href="https://use.typekit.net/hph6sac.css">
+
+  <style>
+    /* ------------------------------------------------------------------
+       Roadie uses the trick html{font-size:1px} so that every `rem`
+       value in the stylesheet is effectively a pixel value.
+       We keep that so the numbers below match the original 1:1.
+       ------------------------------------------------------------------ */
+    html { font-size: 1px; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "canada-type-gibson", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================== TOP NAVIGATION ===================== */
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 26rem 0;
+      transition: background .25s ease, box-shadow .25s ease, padding .25s ease;
+    }
+    /* solid state once the page is scrolled (toggled via JS) */
+    .site-header.scrolled {
+      position: fixed;
+      background: #ffffff;
+      box-shadow: 0 2px 18px rgba(0, 0, 0, .08);
+      padding: 16rem 0;
+    }
+    .header-inner {
+      max-width: 1260rem;
+      margin: 0 auto;
+      padding: 0 20rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30rem;
+    }
+    .header-logo { display: block; flex: none; }
+    .header-logo img { display: block; height: 138rem; width: auto; transition: height .25s ease; }
+    .site-header.scrolled .header-logo img { height: 92rem; }
+
+    /* lift the nav + actions ~1cm up relative to the large logo */
+    .main-nav, .header-actions { position: relative; top: -38rem; }
+    .main-nav > ul {
+      display: flex;
+      align-items: center;
+      gap: 34rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .main-nav li { position: relative; }
+    .main-nav a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "canada-type-gibson", sans-serif;
+      font-size: 16rem;
+      font-weight: 600;
+      letter-spacing: .3rem;
+      color: #1b2330;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .15s ease;
+    }
+    .main-nav > ul > li > a { padding: 8rem 0; }
+    .main-nav a:hover { color: #008383; }
+    .main-nav .caret { transition: transform .2s ease; }
+    .main-nav .has-dropdown:hover > a .caret { transform: rotate(180deg); }
+
+    /* dropdown */
+    .main-nav .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 250rem;
+      background: #ffffff;
+      border-radius: 12rem;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .14);
+      padding: 10rem 0;
+      list-style: none;
+      margin: 8rem 0 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity .18s ease, transform .18s ease, visibility .18s;
+    }
+    .main-nav .has-dropdown:hover > .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .main-nav .dropdown a {
+      display: block;
+      padding: 11rem 22rem;
+      font-size: 15rem;
+      font-weight: 500;
+      color: #333b47;
+    }
+    .main-nav .dropdown a:hover { background: #f4f8f8; color: #008383; }
+
+    .header-actions { display: flex; align-items: center; gap: 16rem; flex: none; }
+    .header-cta {
+      display: inline-block;
+      font-family: "canada-type-gibson", sans-serif;
+      font-size: 15rem;
+      font-weight: 600;
+      letter-spacing: .3rem;
+      color: #000000;
+      text-decoration: none;
+      background: #f3b120;
+      border-radius: 22px;
+      padding: 13rem 26rem;
+      transition: .12s ease-in;
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: #351c15; color: #f3b120; }
+
+    /* hamburger (mobile only) */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 20px;
+      padding: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      border-radius: 3px;
+      background: #1b2330;
+      transition: .25s ease;
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+
+    @media (max-width: 991px) {
+      .nav-toggle { display: flex; }
+      .header-cta { display: none; }
+      .header-actions { top: 0; }
+      .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, .12);
+        padding: 10rem 0;
+        display: none;
+      }
+      .main-nav.open { display: block; }
+      .main-nav > ul { flex-direction: column; align-items: stretch; gap: 0; }
+      .main-nav > ul > li > a { padding: 14rem 24rem; justify-content: space-between; }
+      .main-nav .dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        padding: 0 0 8rem 14rem;
+        min-width: 0;
+      }
+    }
+
+    /* ===================== HERO SECTION ===================== */
+    .u4m-hero {
+      position: relative;
+      overflow: hidden;
+      z-index: 3;
+      padding-top: 225rem;
+      padding-bottom: 150rem;
+    }
+
+    /* Background photo layer */
+    .u4m-hero .bg_overlay.bg_image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      background-image: url("images/sprint-hero.png");
+      background-size: cover;
+      background-position: center center;
+    }
+
+    /* Top white fade gradient (top 45%) */
+    .u4m-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 45%;
+      z-index: 2;
+      background: linear-gradient(180deg, hsla(0, 0%, 100%, .6), hsla(0, 0%, 100%, 0));
+    }
+    /* Warm radiant orange glow behind the headline — LEFT SIDE ONLY */
+    .hero-glow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 50%;               /* never touches the right / van side */
+      z-index: 3;               /* above photo/overlays, below content (z 5) */
+      pointer-events: none;
+      background:
+        radial-gradient(72% 95% at 30% 4%, rgba(255,155,40,.44) 0%, rgba(255,150,40,0) 68%),
+        radial-gradient(52% 58% at 34% 46%, rgba(255,160,45,.50) 0%, rgba(255,150,40,.22) 45%, rgba(255,150,40,0) 72%);
+      mix-blend-mode: multiply;
+    }
+
+    /* Soft radial tint over whole photo */
+    .u4m-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: .20;
+      background: radial-gradient(50% 50% at 50% 50%, #d9d9d9 0, #737373 100%);
+    }
+
+    .page-center {
+      position: relative;
+      z-index: 5;
+      max-width: 1260rem;
+      margin: 0 auto;
+      padding-left: 20rem;
+      padding-right: 20rem;
+    }
+
+    .u4m-hero .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .u4m-hero .left_content {
+      position: relative;
+      z-index: 4;
+      width: 50%;
+    }
+    .u4m-hero .media_content { width: 50%; padding-left: 70px; }
+
+    .intro_content.left { text-align: left; max-width: 100%; margin: 0; }
+
+    /* Eyebrow */
+    .eyebrow_text {
+      display: block;
+      font-weight: 600;
+      font-size: 15rem;
+      line-height: 1;
+      letter-spacing: 2rem;
+      text-transform: uppercase;
+      color: #004f50;
+      margin-bottom: 25px;
+    }
+
+    /* Title */
+    .intro_title {
+      margin: 0 0 18rem;
+      font-weight: 600;
+      font-size: 60rem;
+      line-height: 1;
+      letter-spacing: 1rem;
+      color: #000000;
+    }
+    .intro_title span { color: #008383; }
+
+    /* Body copy */
+    .intro_desc.bodystyle1 {
+      margin-bottom: 0;
+    }
+    .intro_desc.bodystyle1 p {
+      margin: 0;
+      font-weight: 400;
+      font-size: 20rem;
+      line-height: 1.5;
+      letter-spacing: .5rem;
+      color: #351c13;
+      max-width: 400rem;   /* keep the copy inside the light area */
+    }
+
+    /* Button */
+    .intro_btn_wrap { margin-top: 29px; }
+    .hero-cta {
+      display: inline-block;
+      font-family: "canada-type-gibson", sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      border-radius: 22px;
+      padding: 15px 30px;
+      background: #f3b120;
+      color: #000000;
+      font-size: 15rem;
+      line-height: 1;
+      letter-spacing: .5rem;
+      font-weight: 500;
+      text-transform: capitalize;
+      transition: .1s ease-in;
+    }
+    .hero-cta:hover,
+    .hero-cta:focus { background-color: #351c15; color: #f3b120; }
+
+    /* Bottom white curve */
+    .btm_curves {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      z-index: 6;
+      pointer-events: none;
+      transform: rotate(180deg);
+    }
+    .btm_curves svg { display: block; width: 100%; }
+    .fill-white_clr { fill: #ffffff; }
+
+    /* ---------------- Responsive (matches original breakpoints) --------- */
+    @media (max-width: 1024px) {
+      .u4m-hero .bg_overlay.bg_image {
+        background-image: url("images/sprint-hero.png");
+      }
+      .u4m-hero .left_content { width: 100%; padding-right: 80px; }
+      .u4m-hero .media_content { display: none; }
+      .eyebrow_text { font-size: 13rem; }
+      .intro_title { font-size: 48rem; }
+    }
+    @media (max-width: 991px) {
+      .u4m-hero { padding-top: 100rem; padding-bottom: 100rem; }
+      .u4m-hero::before, .u4m-hero::after { display: none; }
+    }
+    @media (max-width: 580px) {
+      .u4m-hero .left_content { padding-right: 0; }
+      .intro_title { font-size: 38rem; }
+      .intro_desc.bodystyle1 p { font-size: 18rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== TOP NAVIGATION ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <a class="header-logo" href="#" aria-label="Sprint Koeriers home">
+        <img src="images/logo-sprint.png" alt="Sprint Koeriers">
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li class="has-dropdown">
+            <a href="#">Diensten
+              <svg class="caret" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <ul class="dropdown">
+              <li><a href="#">Spoedkoerier</a></li>
+              <li><a href="#">Documenten &amp; post</a></li>
+              <li><a href="#">Medicatie</a></li>
+              <li><a href="#">Pakketbezorging</a></li>
+              <li><a href="#">Distributie</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="#">Verhuizen
+              <svg class="caret" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <ul class="dropdown">
+              <li><a href="#">Woningverhuizing</a></li>
+              <li><a href="#">Kantoorverhuizing</a></li>
+              <li><a href="#">Studentenverhuizing</a></li>
+              <li><a href="#">Pianotransport</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="#">Transport
+              <svg class="caret" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <ul class="dropdown">
+              <li><a href="#">Pallettransport</a></li>
+              <li><a href="#">Internationaal transport</a></li>
+              <li><a href="#">Beurstransport</a></li>
+              <li><a href="#">Industrie</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Tarieven</a></li>
+          <li><a href="#">Over ons</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#" class="header-cta">Offerte aanvragen</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <section class="u4m-hero bg_image">
+    <div class="bg_overlay bg_image"></div>
+    <div class="hero-glow"></div>
+
+    <div class="page-center noMediaContent theme">
+      <div class="row left without_img bgimgvisibel">
+        <div class="left_content">
+          <div class="intro_content left">
+            <div class="intro__inner">
+
+              <div class="eyebrow_text">Last-Mile Delivery Solutions</div>
+
+              <h1 class="intro_title"><span>Deliver same day.</span> Bigger. Farther. Better.</h1>
+
+              <div class="intro_desc bodystyle1">
+                <p>Give customers a delivery they&rsquo;ll love. Ship bigger items, faster. More reliable, every time &mdash; on the largest local same-day network.</p>
+              </div>
+
+              <div class="intro_btn_wrap">
+                <div class="btn_item">
+                  <a href="#" class="hero-cta">Get Started Today</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="media_content">
+          <div class="media_content_inner"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btm_curves section_decoration">
+      <svg width="1440" height="90" viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="fill-white_clr" d="M0 90V0H1440V17.5188C576 -33.6153 129 64.7816 0 90Z" />
+      </svg>
+    </div>
+  </section>
+
+  <script>
+    // Mobile menu toggle
+    var toggle = document.getElementById('navToggle');
+    var nav = document.getElementById('mainNav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+    // Solid header once scrolled
+    var header = document.getElementById('siteHeader');
+    function onScroll() {
+      if (window.scrollY > 40) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    }
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+  </script>
+
+</body>
+</html>
